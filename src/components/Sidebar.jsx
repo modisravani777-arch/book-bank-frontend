@@ -12,11 +12,11 @@ function Sidebar({ user, logout }) {
         <NavLink to="/" className={linkClass} end>
           <FaCheckCircle className="me-2" /> Dashboard
         </NavLink>
-        {user && user.role === "admin" && (
+       
           <NavLink to="/books" className={linkClass}>
             <FaBook className="me-2" /> Books
           </NavLink>
-        )}
+        
         <NavLink to="/issue" className={linkClass}>
           <FaClipboardList className="me-2" /> Issue Books
         </NavLink>

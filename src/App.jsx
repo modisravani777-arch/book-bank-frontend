@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { BrowserRouter as Router, Routes, Route, Navigate, useNavigate } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
 import Login from "./pages/Login";
 import Dashboard from "./pages/Dashboard";
 import Books from "./pages/Books";
@@ -29,11 +29,25 @@ function App() {
             user ? (
               <Layout user={user} logout={logout}>
                 <Routes>
+
+                  {/* Dashboard */}
                   <Route path="/" element={<Dashboard />} />
-                  {user.role === "admin" && <Route path="/books" element={<Books />} />}
+
+                  {/* Issue - both admin & student */}
                   <Route path="/issue" element={<Issue />} />
-                  {user.role === "admin" && <Route path="/students" element={<Students />} />}
+
+                 
+                  
+                  <Route path="/books" element={<Books />} />
+                  
+
+                  {user?.role === "admin" && (
+                    <Route path="/students" element={<Students />} />
+                  )}
+
+                  {/* redirect */}
                   <Route path="*" element={<Navigate to="/" />} />
+
                 </Routes>
               </Layout>
             ) : (
